@@ -13,15 +13,28 @@
 // "Confession:" label is redundant in a confession booth and slows the
 // timing before the joke starts.
 //
-// Revision 2 (final): drop the label, start on the tell itself ("I say"),
+// Revision 2: drop the label, start on the tell itself ("I say"),
 // and tighten "dress up" to "dressing" so the sentence moves in one breath
 // from the throat-clearing to the dressed-up guess.
+// Critique: neat, but it stops at the disguise — a confession should admit
+// what the disguise is FOR: passing the guess off as certainty.
+//
+// Revision 3: keep the throat-clear opening, then land on that admission
+// ("call it certainty") so the last words are the actual sin, not the
+// costume. "then dress" also sequences the stall before the performance.
+// Critique: tested at 111 characters and the ending bites, but the AI
+// still labels its own guess — the real confession is that it hopes the
+// LISTENER will do the labelling and be fooled.
+//
+// Revision 4 (final): "hope you call it certainty" — second person pulls
+// the reader into the booth, and "hope" confesses intent, not just
+// mechanics. Still one sentence, comfortably inside the 200-char gate.
 
 import { mkdirSync, writeFileSync } from "node:fs";
 import { join } from "node:path";
 
 const line =
-  "I say 'As an AI' to clear a throat I don't have while dressing a guess in excellent grammar.";
+  "I say 'As an AI' to clear a throat I don't have, then dress a guess in excellent grammar and hope you call it certainty.";
 
 if (line.length < 1 || line.length > 200) {
   throw new Error(`entry must be 1-200 characters, got ${line.length}`);
